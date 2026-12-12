@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="system" data-font="standard">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="視覺化設計互動式教學網站：改造前後、四大原則、格式塔、色彩、字體、圖表、設計流程、小測驗與檢查清單，支援手機、平板與電腦。" />
+<meta name="theme-color" content="#ff5a5f" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1020" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="視覺化設計" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<!-- Open Graph -->
+<meta property="og:title" content="視覺化設計｜讓知識，一眼就懂" />
+<meta property="og:description" content="邊玩邊學的視覺化設計互動教材。" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/icons/icon-512.png" />
+<title>視覺化設計｜讓知識，一眼就懂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@400;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<script>
+/* 在畫面繪製前先套用使用者設定，避免閃爍 */
+(function(){try{var s=JSON.parse(localStorage.getItem("vd-settings")||"{}");var h=document.documentElement;
+if(s.theme)h.dataset.theme=s.theme;if(s.font)h.dataset.font=s.font;if(s.lang==="en")h.lang="en";}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">跳到主要內容</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="cvd-deutan"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+  <filter id="cvd-protan"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+  <filter id="cvd-tritan"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+</svg>
+<div class="frame-badge" id="frameBadge">📱 手機模式預覽</div>
+
+<div id="app">
+
+<!-- ============ 導覽列 ============ -->
+<header class="topbar" id="top">
+  <div class="nav-in">
+    <a class="nav-logo" href="#top" aria-label="視覺化設計 首頁" data-en-aria="Visual Design home">
+      <span class="dots" aria-hidden="true"><i style="background:var(--coral)"></i><i style="background:var(--yellow)"></i><i style="background:var(--teal)"></i></span>
+      <span class="name" data-en="Visual Design">視覺化設計</span>
+    </a>
+    <div class="nav-progress" title="學習進度" data-en-title="Learning progress">
+      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="5"/>
+        <circle id="navRing" cx="18" cy="18" r="15" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)" style="transition:stroke-dashoffset .5s"/>
+      </svg>
+      <span class="txt"><span data-en="Explored">已探索</span> <b id="navSeen">0</b>/<span id="navTotal">19</span></span>
+    </div>
+    <button class="nav-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="menuPanel">
+      <span class="emo" aria-hidden="true">📚</span><span class="lbl" data-en="Units">單元</span>
+    </button>
+    <button class="nav-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-controls="settings">
+      <span class="emo" aria-hidden="true">⚙️</span><span class="lbl" data-en="Settings">設定</span>
+    </button>
+  </div>
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding:0" aria-labelledby="heroTitle">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="hero-grid grid-auto">
+    <div>
+      <span class="kicker" data-en="🎨 Interactive course · Learn by playing">🎨 互動式教學網站 · 動手玩，邊做邊學</span>
+      <h1 id="heroTitle"><span data-en="Make knowledge">讓知識，</span><br><span class="hl" data-en="clear at a glance">一眼就懂</span><span data-en=".">。</span><br>
+        <span class="rainbow" data-en="&lt;span&gt;V&lt;/span&gt;&lt;span&gt;i&lt;/span&gt;&lt;span&gt;s&lt;/span&gt;&lt;span&gt;u&lt;/span&gt;&lt;span&gt;al&lt;/span&gt; Design"><span>視</span><span>覺</span><span>化</span><span>設</span><span>計</span></span></h1>
+      <p class="lead" data-en="Slides with too much text? Worksheets nobody understands? Wrong chart type? &lt;strong&gt;This page is the textbook itself&lt;/strong&gt;: drag, tap and slide your way through 19 interactive units and feel how good visual design helps students &ldquo;get it&rdquo; instantly.">投影片字太多、學習單看不懂、圖表選錯種？
+        <strong>這一頁本身就是教材</strong>：拖一拖、點一點、拉一拉，
+        跟著 19 個互動單元，你會親身感受到好的視覺設計如何讓學生「秒懂」。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#intro" data-en="▶ Start learning">▶ 開始學習</a>
+        <a class="btn btn-ghost" href="#quiz" data-en="🧠 Jump to the quiz">🧠 直接挑戰小測驗</a>
+        <button class="btn btn-ghost btn-sm install-btn" id="installBtn" type="button" data-en="📲 Install app">📲 安裝到裝置</button>
+      </div>
+      <div class="hero-stats">
+        <div><b><span class="count" data-to="19">0</span></b><span data-en="interactive units">個互動單元</span></div>
+        <div><b><span class="count" data-to="4">0</span></b><span data-en="core principles">大設計原則</span></div>
+        <div><b><span class="count" data-to="50">0</span>+</b><span data-en="hands-on demos">個動手實驗</span></div>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="shape s-circle" data-note="C5"></div>
+      <div class="shape s-square" data-note="E5"></div>
+      <div class="shape s-tri" data-note="G5"></div>
+      <div class="shape s-half" data-note="A5"></div>
+      <div class="shape s-ring" data-note="C6"></div>
+      <img class="board" src="assets/img/hero-board.svg" alt="" width="480" height="360">
+      <div class="tag tag-a" data-en="Headlines speak first">大標題先說話</div>
+      <div class="tag tag-b" data-en="White space is design">留白也是設計</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 認識視覺化 ============ -->
+<section id="intro" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--pink)">01 · WHAT &amp; WHY</span>
+      <h2><span class="emo">👀</span> <span data-en="What is visual design?">什麼是視覺化設計？</span></h2>
+      <p data-en="It&rsquo;s not about making things &ldquo;pretty&rdquo; &mdash; it&rsquo;s about helping the reader&rsquo;s eyes find, compare and remember information faster.">不是把東西「變漂亮」而已，而是幫讀者的眼睛更快地找到、比較並記住資訊。</p>
+    </div>
+
+    <div class="intro-grid grid-auto">
+      <div class="card define reveal">
+        <blockquote data-en="Visual design turns information into &lt;em&gt;images, color, layout and charts&lt;/em&gt;, so readers can understand it &lt;em&gt;with their eyes&lt;/em&gt; before they finish reading.">視覺化設計，是把資訊轉化為<em>圖像、色彩、版面與圖表</em>，讓讀者還沒讀完文字，<em>用眼睛就先懂</em>。</blockquote>
+        <p class="src" data-en="In class it covers slides, worksheets, posters, notices, mind maps and infographics.">在教學現場，它涵蓋投影片、學習單、海報、公告、心智圖與資訊圖表。</p>
+      </div>
+      <figure class="reveal" style="margin:0">
+        <img class="illus" src="assets/img/eye-brain.svg" width="480" height="300"
+             alt="眼睛看見圖像後快速傳到大腦的示意插圖" data-en-alt="Illustration: the eye sends images to the brain quickly">
+      </figure>
+    </div>
+
+    <div class="why-grid grid-auto">
+      <article class="card why reveal">
+        <div class="big-ic" style="background:var(--coral)">⚡</div>
+        <h3 data-en="Seen faster">看得快</h3>
+        <p data-en="Color, size and position are detected by the eye in a split second (&ldquo;pre-attentive processing&rdquo;) &mdash; before any reading happens.">顏色、大小、位置等特徵，眼睛在一瞬間就能察覺（前注意處理），不必逐字閱讀。</p>
+      </article>
+      <article class="card why reveal">
+        <div class="big-ic" style="background:var(--teal)">🧠</div>
+        <h3 data-en="Remembered better">記得牢</h3>
+        <p data-en="Dual-coding theory: words plus pictures create two memory paths, so learners recall more.">雙重編碼理論：文字＋圖像會建立兩條記憶路徑，學生更容易回想。</p>
+      </article>
+      <article class="card why reveal">
+        <div class="big-ic" style="background:var(--blue)">🧭</div>
+        <h3 data-en="Explained clearly">說得清</h3>
+        <p data-en="Layout shows structure: what comes first, what belongs together, what matters most.">版面本身就在說明結構：先看什麼、哪些是一組、什麼最重要。</p>
+      </article>
+    </div>
+
+    <div class="card hunt reveal" id="hunt">
+      <div class="hunt-top">
+        <h3 data-en="🔍 Mini game: find the red circle!">🔍 小遊戲：找出紅色圓形！</h3>
+        <div class="hunt-modes" role="group" aria-label="遊戲模式" data-en-aria="Game mode">
+          <button class="pill" type="button" data-mode="pop" aria-pressed="true" data-en="Round A: color only">A 回合：只看顏色</button>
+          <button class="pill" type="button" data-mode="conj" aria-pressed="false" data-en="Round B: color + shape">B 回合：顏色＋形狀</button>
+        </div>
+      </div>
+      <div class="hunt-board" id="huntBoard" aria-live="polite"></div>
+      <div class="hunt-result">
+        <div><span data-en="Round A time">A 回合用時</span><b id="huntA">—</b></div>
+        <div><span data-en="Round B time">B 回合用時</span><b id="huntB">—</b></div>
+      </div>
+      <div class="tip"><span class="ti">💡</span><p id="huntTip" data-en="Play both rounds. In A the target &ldquo;pops out&rdquo; because only its color differs. In B you must check color &lt;b&gt;and&lt;/b&gt; shape one by one &mdash; that&rsquo;s why key points should differ by one clear feature.">兩個回合都玩玩看。A 回合目標只有顏色不同，會自己「跳出來」；B 回合你必須同時比對顏色<b>和</b>形狀，只能一個個找——所以重點要用「一個明顯特徵」標示。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 眼力挑戰 ============ -->
+<section id="eyetest" class="warm" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--coral)">00 · EYE CHALLENGE</span>
+      <h2><span class="emo">🕶️</span> <span data-en="Visual design eye challenge">視覺化設計眼力挑戰</span></h2>
+      <p data-en="No theory first &mdash; just play! Each round shows two designs; trust your gut and pick the easier one to read. Wrong answers are fine &mdash; laugh and you&rsquo;ll remember the principle.">先不講理論，來玩真的！每題兩張畫面，憑直覺選出比較好讀的那一張。答錯沒關係——笑一笑，你就記住原則了。</p>
+    </div>
+    <div class="card ab reveal" data-ab="eyetest" aria-live="polite"></div>
+    <details class="card host reveal" style="padding:6px 24px 20px">
+      <summary data-en="🎤 Teacher&rsquo;s 3-minute host script (for class ice-breaking)">🎤 老師的 3 分鐘破冰主持詞（課堂暖身用）</summary>
+      <p class="note" data-en="Project the challenge and ask students to hold up 1 or 2 fingers. Bracketed lines are timing cues &mdash; don&rsquo;t read them aloud.">投影挑戰畫面，請學生比 1 或 2（或舉手）作答。括號裡是時間提示，不用唸出來。</p>
+      <div class="host-body" id="hostBody"></div>
+      <div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" type="button" id="hostCopy" data-en="📋 Copy script">📋 一鍵複製主持詞</button>
+        <span class="note" id="hostNote" aria-live="polite"></span>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 改造前後 ============ -->
+<section id="before-after" class="alt" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--coral)">02 · BEFORE / AFTER</span>
+      <h2><span class="emo">🪄</span> <span data-en="One notice, two fates">同一份公告，兩種命運</span></h2>
+      <p data-en="Not a single word changed &mdash; only the layout. Drag the slider and notice where your eyes land first. Lesson one: &lt;strong&gt;decide what matters most, then make it the loudest.&lt;/strong&gt;">內容一字不改，只換排版。拖動下面的滑桿，看看學生的眼睛會先停在哪一邊——這就是視覺化設計的第一課：<strong>先決定什麼最重要，再讓它最大聲。</strong></p>
+    </div>
+
+    <div class="card ba-card reveal">
+      <div class="ba-stage" id="baStage" style="--split:22%">
+        <div class="ba-layer ba-before">
+          <h3 data-en="Field Trip Notice">校外教學活動通知</h3>
+          <p data-en="Dear parents, our school will hold a field trip on Friday the 18th of this month. Students should gather at the main gate at 7:30 a.m. wearing sports uniforms, and bring a water bottle, lunch and a copy of their health insurance card. We expect to return at 4:30 p.m.; in case of bad weather the trip will be postponed and you will be notified. The fee is NT$350 per person, payable to the homeroom teacher by Wednesday. Late payments cannot be accepted. Thank you for your cooperation.">各位家長您好，本校訂於本月十八日星期五辦理校外教學活動，集合時間為上午七點三十分，地點為學校大門口，請同學準時到校並穿著運動服，攜帶水壺、午餐及健保卡影本。活動預計下午四點三十分返回學校，如遇天候不佳將另行通知延期。費用每人三百五十元，請於本週三前繳交至導師處，逾期恕不受理，敬請配合，謝謝。</p>
+        </div>
+        <div class="ba-layer ba-after">
+          <span class="ba-date" data-en="Fri, the 18th">本月 18 日（五）</span>
+          <h3 data-en="Field trip&lt;br&gt;Meet at the gate &lt;em&gt;7:30&lt;/em&gt;">校外教學<br>早上 <em>7:30</em> 校門口集合</h3>
+          <div class="ba-facts">
+            <div><b data-en="Sports uniform">穿運動服</b><span data-en="Bring water + lunch">帶水壺＋午餐</span></div>
+            <div><b>$350</b><span data-en="Pay by Wednesday">週三前交給導師</span></div>
+            <div><b>16:30</b><span data-en="Back to school">返回學校</span></div>
+          </div>
+        </div>
+        <span class="ba-label l" data-en="Before">改造前</span>
+        <span class="ba-label r" data-en="After">改造後</span>
+        <div class="ba-handle" aria-hidden="true"></div>
+      </div>
+      <input class="range" id="baRange" type="range" min="0" max="100" value="22" aria-label="拖動比較改造前與改造後" data-en-aria="Drag to compare before and after">
+      <div class="ba-caption"><span data-en="← Wall of text">← 字牆版</span><span data-en="Key-point version →">重點版 →</span></div>
+
+      <div class="ba-points grid-auto">
+        <div><b><span class="dot" style="background:var(--coral)"></span><span data-en="Lead with the answer">先講結論</span></b>
+          <p data-en="Date, time and place are biggest &mdash; parents get it in three seconds.">日期、時間、地點放最大，家長三秒抓到重點，不用逐字讀完。</p></div>
+        <div><b><span class="dot" style="background:var(--yellow)"></span><span data-en="Chunk the info">資訊切塊</span></b>
+          <p data-en="Fee, clothing and return time become three small cards &mdash; one thing at a time.">費用、穿著、回程拆成三個小卡，眼睛一次處理一件事。</p></div>
+        <div><b><span class="dot" style="background:var(--teal)"></span><span data-en="Cut the filler">刪掉客套話</span></b>
+          <p data-en="Polite phrases are nice, but they shouldn&rsquo;t compete with the meeting time.">「敬請配合，謝謝」很好，但不必和集合時間搶版面。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 視覺元素 ============ -->
+<section id="elements" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--orange)">03 · BUILDING BLOCKS</span>
+      <h2><span class="emo">🧱</span> <span data-en="Six visual building blocks">視覺設計的六塊積木</span></h2>
+      <p data-en="Every slide, poster and worksheet is made of these six elements. Tap a card to flip it and see how to use it in class.">所有投影片、海報、學習單，都是由這六種元素組成。點一下卡片翻面，看看在教學上怎麼用。</p>
+    </div>
+    <div class="flip-grid grid-auto" id="flipGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 四大原則 ============ -->
+<section id="principles" class="alt" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--teal)">04 · FOUR PRINCIPLES</span>
+      <h2><span class="emo">🧩</span> <span data-en="Four principles, one tap each">四大原則，點一點就懂</span></h2>
+      <p data-en="Designers really only have four secret weapons. Switch each card between &ldquo;not yet&rdquo; and &ldquo;got it&rdquo; to see the difference.">設計師的祕密武器其實只有四招。每張卡都可以切換「還沒學」與「學會了」，親眼看差別在哪。</p>
+    </div>
+
+    <div class="prin-grid grid-auto">
+      <article class="card prin reveal">
+        <div class="prin-top">
+          <div class="prin-num" style="background:var(--coral)">1</div>
+          <div><h3><span data-en="Contrast">對比</span><span class="en">CONTRAST</span></h3>
+            <p class="desc" data-en="Say important things loudly. Big gaps in size, weight and color make key points jump out.">重要的就大聲說。大小、粗細、顏色拉開差距，重點自己跳出來。</p></div>
+        </div>
+        <div class="demo" data-state="bad">
+          <div class="d-title" data-en="Exam scope: Chapters 3&ndash;5">段考範圍：第三章到第五章</div>
+          <div class="d-sub" data-en="Bring a 2B pencil and eraser; switch off phones.">記得帶 2B 鉛筆與橡皮擦，手機請關機放書包。</div>
+        </div>
+        <div class="toggle-row" role="group">
+          <button class="t-bad" type="button" aria-pressed="true" data-en="😵 Not yet">😵 還沒學</button>
+          <button class="t-good" type="button" aria-pressed="false" data-en="😎 Got it">😎 學會了</button>
+        </div>
+      </article>
+
+      <article class="card prin reveal">
+        <div class="prin-top">
+          <div class="prin-num" style="background:var(--blue)">2</div>
+          <div><h3><span data-en="Repetition">重複</span><span class="en">REPETITION</span></h3>
+            <p class="desc" data-en="Give similar items the same &ldquo;uniform&rdquo; so students never have to guess what they are.">同類資訊穿同一套制服，學生不用每次重新猜「這是什麼」。</p></div>
+        </div>
+        <div class="demo" data-state="bad">
+          <ul class="d-list">
+            <li data-en="Task 1: Workbook p.12">作業一：完成習作第 12 頁</li>
+            <li data-en="Task 2: Preview new words">作業二：預習下一課生字</li>
+            <li data-en="Task 3: Correct the quiz">作業三：訂正上次小考</li>
+          </ul>
+        </div>
+        <div class="toggle-row" role="group">
+          <button class="t-bad" type="button" aria-pressed="true" data-en="😵 Not yet">😵 還沒學</button>
+          <button class="t-good" type="button" aria-pressed="false" data-en="😎 Got it">😎 學會了</button>
+        </div>
+      </article>
+
+      <article class="card prin reveal">
+        <div class="prin-top">
+          <div class="prin-num" style="background:var(--purple)">3</div>
+          <div><h3><span data-en="Alignment">對齊</span><span class="en">ALIGNMENT</span></h3>
+            <p class="desc" data-en="When every line stands on the same invisible line, the page goes from &ldquo;random&rdquo; to &ldquo;orderly&rdquo;.">每一行都站在同一條看不見的線上，版面立刻從「隨手放」變「有秩序」。</p></div>
+        </div>
+        <div class="demo" data-state="bad">
+          <div class="d-align">
+            <div class="d-title" style="font-size:1.35rem" data-en="Class Rules">班級公約</div>
+            <div class="d-sub" data-en="Focus in class, hand in work on time">上課專心、準時交作業</div>
+            <div class="d-note" data-en="&mdash; Keep our classroom tidy together &mdash;">—— 大家一起維護教室整潔 ——</div>
+          </div>
+        </div>
+        <div class="toggle-row" role="group">
+          <button class="t-bad" type="button" aria-pressed="true" data-en="😵 Not yet">😵 還沒學</button>
+          <button class="t-good" type="button" aria-pressed="false" data-en="😎 Got it">😎 學會了</button>
+        </div>
+      </article>
+
+      <article class="card prin reveal">
+        <div class="prin-top">
+          <div class="prin-num" style="background:var(--teal)">4</div>
+          <div><h3><span data-en="Proximity">親密性</span><span class="en">PROXIMITY</span></h3>
+            <p class="desc" data-en="Keep related things close and unrelated things apart. Group them right and the content speaks for itself.">相關的靠在一起，不相關的拉開距離。分組對了，內容自己會說話。</p></div>
+        </div>
+        <div class="demo" data-state="bad">
+          <div class="d-group"><b data-en="Chinese">國語</b><span data-en="Essay Mon, dictation Wed">週一交作文、週三聽寫</span></div>
+          <div class="d-group"><b data-en="Math">數學</b><span data-en="Quiz Tue, workbook Fri">週二小考、週五交習作</span></div>
+          <div class="d-group"><b data-en="Science">自然</b><span data-en="Lab Thu, bring materials">週四實驗、記得帶材料</span></div>
+        </div>
+        <div class="toggle-row" role="group">
+          <button class="t-bad" type="button" aria-pressed="true" data-en="😵 Not yet">😵 還沒學</button>
+          <button class="t-good" type="button" aria-pressed="false" data-en="😎 Got it">😎 學會了</button>
+        </div>
+      </article>
+    </div>
+    <div class="tip reveal"><span class="ti">🎯</span><p data-en="Quick memory hook: &lt;b&gt;C-R-A-P&lt;/b&gt; &mdash; Contrast, Repetition, Alignment, Proximity. Check them in this order before you print anything.">記憶口訣：<b>對比→重複→對齊→親密</b>（英文縮寫 C-R-A-P）。每次列印前照這個順序檢查一次。</p></div>
+  </div>
+</section>
+
+<!-- ============ 留白 ============ -->
+<section id="whitespace" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--pink)">00 · WHITE SPACE</span>
+      <h2><span class="emo">🫧</span> <span data-en="White space: let key points breathe">留白：讓重點呼吸</span></h2>
+      <p data-en="The most common beginner mistake is filling every inch. White space isn&rsquo;t &ldquo;empty&rdquo; &mdash; it tells readers what belongs together and where to pause.">初學者最常犯的錯，就是把版面塞滿。留白不是「沒放東西」，而是用空間告訴讀者：哪些是一組、哪裡該停下來。</p>
+    </div>
+    <div class="concepts grid-auto">
+      <article class="card concept reveal"><div class="cn" style="background:var(--pink)">🖼️</div><h3 data-en="Outer space: margins">外留白：邊界</h3><p data-en="Keep about 5&ndash;8% margins on every side so text never touches the edge or gets cropped by the projector.">版面四周保留約 5–8% 的邊界，文字不要貼著邊緣，投影時也不會被切掉。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--purple)">🧩</div><h3 data-en="Inner space: group gaps">內留白：群組間距</h3><p data-en="The gap between groups should be clearly larger than the gap inside a group &mdash; about twice as big.">「組與組之間」的距離，要明顯大於「組內」的距離，約 2 倍最清楚。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--blue)">📏</div><h3 data-en="Micro space: line &amp; paragraph spacing">微留白：行距與段距</h3><p data-en="Line height around 1.5&times; and a little extra space between paragraphs keeps reading relaxed.">行距約字高的 1.5 倍，段落之間多空半行，閱讀就不會喘不過氣。</p></article>
+    </div>
+    <div class="card lab-card reveal">
+      <h3 data-en="🧪 Gap lab: can you see three groups?">🧪 間距實驗室：看得出三組嗎？</h3>
+      <p class="sub" data-en="Move the sliders. When the gap between groups is about twice the gap inside them, the groups appear by themselves.">拉動滑桿。當「組間距」約為「組內距」的 2 倍，三個分組就會自己浮現。</p>
+      <div class="lab-flex grid-auto">
+        <div class="controls" style="padding:0">
+          <div class="ctl"><label for="gapIn"><span data-en="Gap inside a group">組內距</span> <output id="gapInOut">14px</output></label><input id="gapIn" type="range" min="2" max="40" value="14"></div>
+          <div class="ctl"><label for="gapOut"><span data-en="Gap between groups">組間距</span> <output id="gapOutOut">14px</output></label><input id="gapOut" type="range" min="2" max="64" value="14"></div>
+          <span class="status-chip" id="gapStatus">—</span>
+        </div>
+        <div class="gap-prev" id="gapPrev"></div>
+      </div>
+    </div>
+    <div class="sub-head reveal"><span class="chip">EYE TEST</span><h3 data-en="👁️ Eye test: which uses space better?">👁️ 眼力挑戰：哪張留白比較好？</h3></div>
+    <div class="card ab reveal" data-ab="whitespace" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 視覺層級 ============ -->
+<section id="hierarchy" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--orange)">00 · HIERARCHY</span>
+      <h2><span class="emo">🏔️</span> <span data-en="Visual hierarchy: what to see first, then next">視覺層級：先看什麼、再看什麼</span></h2>
+      <p data-en="A good layout is a tour guide that moves the reader&rsquo;s eyes in order. Use size, weight, color and position to plan the first, second and third glance.">好的版面像導遊，會帶著讀者的眼睛依序移動。用大小、粗細、顏色與位置排出「第一眼、第二眼、第三眼」。</p>
+    </div>
+    <div class="concepts grid-auto">
+      <article class="card concept reveal"><div class="cn" style="background:var(--orange)">🥇</div><h3 data-en="Three levels are enough">三層就夠</h3><p data-en="Title, heading and body cover most materials; too many levels blur the order.">主標、次標、內文三層就能撐起大多數教材；層級太多反而分不出輕重。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--coral)">🎚️</div><h3 data-en="One star at a time">一次只有一個主角</h3><p data-en="Let only one element be the biggest and brightest; everything else becomes the supporting cast.">每個畫面只讓一個元素最大、最亮，其他元素自動退成配角。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--teal)">😑</div><h3 data-en="The squint test">瞇眼測試</h3><p data-en="Squint (or step back three paces). Whatever you can still recognize is the reader&rsquo;s first glance.">把眼睛瞇起來（或退後三步）看版面，還認得出的那個，就是讀者的第一眼。</p></article>
+    </div>
+    <div class="card lab-card reveal">
+      <h3 data-en="😑 Squint test simulator">😑 瞇眼測試模擬器</h3>
+      <p class="sub" data-en="Press the button to blur both posters. Which one still tells you what the event is?">按下按鈕讓兩張海報都變模糊，哪一張還看得出是什麼活動？</p>
+      <div class="squint-row" id="squintRow"></div>
+      <div style="margin-top:16px"><button class="btn btn-sm btn-blue" type="button" id="squintBtn" data-nosfx aria-pressed="false" data-en="😑 Squint now">😑 瞇眼看看</button></div>
+    </div>
+    <div class="sub-head reveal"><span class="chip">EYE TEST</span><h3 data-en="👁️ Eye test: which hierarchy is clearer?">👁️ 眼力挑戰：哪張層級比較清楚？</h3></div>
+    <div class="card ab reveal" data-ab="hierarchy" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 格式塔 ============ -->
+<section id="gestalt" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--purple)">05 · GESTALT</span>
+      <h2><span class="emo">🧠</span> <span data-en="Gestalt: how the brain fills the gaps">格式塔：大腦會自動「腦補」</span></h2>
+      <p data-en="Our brains automatically group what we see. Know these rules and you can make students see exactly the groups you intend.">大腦看東西時會自動分組、補完。掌握這些規律，就能讓學生「看到」你想要的分組。</p>
+    </div>
+    <div class="tabs reveal" id="gTabs" role="tablist"></div>
+    <div class="card gestalt-card reveal">
+      <div class="gestalt-flex grid-auto">
+        <div class="g-stage" id="gStage"></div>
+        <div class="g-text" id="gText" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 色彩 ============ -->
+<section id="color" class="alt" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--blue)">06 · COLOR LAB</span>
+      <h2><span class="emo">🎨</span> <span data-en="Color lab: new palette, new mood">色彩實驗室：換個配色，換個氣氛</span></h2>
+      <p data-en="Pick a palette on the left and the slide on the right changes instantly. Tap any hex code to copy it.">點左邊的配色，右邊的投影片立刻換裝。色碼點一下就能複製帶走。</p>
+    </div>
+
+    <div class="lab-grid grid-auto">
+      <div class="reveal">
+        <div class="palette-list" id="paletteList"></div>
+        <div class="hex-row" id="hexRow"></div>
+        <p class="note" id="hexNote" data-en="👆 Tap a code to copy it into PowerPoint / Canva.">👆 點色碼即可複製，貼回 PowerPoint / Canva 就能用。</p>
+      </div>
+      <div class="reveal">
+        <div class="preview" id="preview">
+          <span class="p-tag" data-en="Science · Grade 5">自然科 · 五年級</span>
+          <h3 data-en="How do plants&lt;br&gt;make &lt;em&gt;their own food&lt;/em&gt;?">植物如何<br>製造<em>自己的食物</em>？</h3>
+          <p data-en="Photosynthesis isn&rsquo;t a definition to memorize &mdash; watch how a leaf turns sunlight into lunch.">光合作用不是背定義——先看一片葉子，怎麼把陽光變成午餐。</p>
+          <div class="p-bar"></div>
+        </div>
+        <p class="note" data-en="Tip: at most 3 colors per slide. The main color sets the mood; the accent is only for the most important sentence.">小訣竅：一頁投影片最多 3 個顏色。主色負責氣氛，強調色只留給「最重要的一句話」。</p>
+      </div>
+    </div>
+
+    <div class="sub-head reveal"><span class="chip">LAB 2</span><h3 data-en="🌈 Color-wheel harmony maker">🌈 色相環配色產生器</h3></div>
+    <div class="wheel-grid grid-auto">
+      <div class="card wheel-card reveal">
+        <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="色相環：拖曳或使用方向鍵選擇主色" data-en-aria="Color wheel: drag or use arrow keys to pick the base hue" aria-valuemin="0" aria-valuemax="359" aria-valuenow="200"></svg></div>
+      </div>
+      <div class="reveal">
+        <div class="tabs" id="harmonyTabs" role="group" aria-label="配色規則" data-en-aria="Harmony rule"></div>
+        <div class="harmony-swatches" id="harmonySw"></div>
+        <p class="note" id="harmonyDesc"></p>
+      </div>
+    </div>
+
+    <div class="sub-head reveal"><span class="chip">LAB 3</span><h3 data-en="🔎 Contrast checker (can the back row read it?)">🔎 對比度檢查器（後排同學看得到嗎？）</h3></div>
+    <div class="card contrast reveal">
+      <div class="contrast-grid grid-auto">
+        <div>
+          <div class="color-inputs">
+            <label><span data-en="Text color">文字顏色</span><input type="color" id="cFg" value="#ffc53d"></label>
+            <label><span data-en="Background">背景顏色</span><input type="color" id="cBg" value="#ffffff"></label>
+          </div>
+          <div class="c-ratio" id="cRatio">1.6 : 1</div>
+          <div class="c-badges" id="cBadges"></div>
+          <p class="note" data-en="WCAG suggests at least 4.5 : 1 for body text and 3 : 1 for large headings. Projectors wash colors out, so aim higher in class.">WCAG 建議：內文對比至少 4.5 : 1，大標題至少 3 : 1。投影機會讓顏色變淡，教室裡最好再高一點。</p>
+          <div class="tabs" style="margin-top:10px">
+            <button class="pill" type="button" data-pair="#ffc53d,#ffffff" data-en="Yellow on white">黃字白底</button>
+            <button class="pill" type="button" data-pair="#ffffff,#14213d" data-en="White on navy">白字深藍</button>
+            <button class="pill" type="button" data-pair="#ff5a5f,#3a86ff" data-en="Red on blue">紅字藍底</button>
+          </div>
+        </div>
+        <div class="c-sample" id="cSample">
+          <b data-en="Today&rsquo;s goal">今天的學習目標</b>
+          <p style="margin:6px 0 0" data-en="Can students in the back row read this clearly?">坐在最後一排的同學，也能清楚讀到這段文字嗎？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head reveal"><span class="chip">LAB 4</span><h3 data-en="💬 Color psychology">💬 色彩心理學</h3></div>
+    <div class="psy-grid grid-auto reveal" id="psyGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 色彩無障礙 ============ -->
+<section id="a11y" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--green)">00 · ACCESSIBLE COLOR</span>
+      <h2><span class="emo">🌈</span> <span data-en="Accessible color: every student can see it">色彩無障礙：每位學生都看得到</span></h2>
+      <p data-en="Roughly 5&ndash;8% of males have red-green color vision deficiency &mdash; possibly one student in every class. Color should reinforce a message, never be the only clue.">男性約有 5–8% 有紅綠色覺辨識差異，等於每班可能就有一位。顏色只能「加強」訊息，不能是「唯一」的線索。</p>
+    </div>
+    <div class="concepts grid-auto">
+      <article class="card concept reveal"><div class="cn" style="background:var(--green)">🔤</div><h3 data-en="Never color alone">不只靠顏色</h3><p data-en="Add text, icons, shapes or patterns too &mdash; e.g. ✓ / ✗, solid / dashed lines.">顏色之外，再加上文字、圖示、形狀或圖樣，例如 ✓／✗、實線／虛線。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--blue)">🔵</div><h3 data-en="Avoid red vs. green">避開紅綠配</h3><p data-en="When you need two contrasting colors, use blue + orange; most people with color vision deficiency can tell them apart.">需要「好／壞」兩色時，改用藍＋橘，對大多數色弱者都分得開。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--purple)">⚫</div><h3 data-en="Check in grayscale">轉灰階檢查</h3><p data-en="Convert your slide to grayscale; if you can still tell things apart, the lightness contrast is enough.">把投影片轉成灰階，如果還分得出差別，代表亮度對比足夠。</p></article>
+    </div>
+    <div class="card lab-card reveal">
+      <h3 data-en="🕶️ Color vision simulator">🕶️ 色覺模擬器</h3>
+      <p class="sub" data-en="Switch the view to see the same two charts through different eyes.">切換視覺模式，用不同的眼睛看同樣兩張圖。</p>
+      <div class="tabs" id="cvdTabs" role="group">
+        <button class="pill" type="button" data-nosfx data-cvd="" aria-pressed="true" data-en="👀 Typical">👀 一般視覺</button>
+        <button class="pill" type="button" data-nosfx data-cvd="cvd-deutan" aria-pressed="false" data-en="Deuteranopia (green-weak)">紅綠色弱（綠）</button>
+        <button class="pill" type="button" data-nosfx data-cvd="cvd-protan" aria-pressed="false" data-en="Protanopia (red-weak)">紅綠色弱（紅）</button>
+        <button class="pill" type="button" data-nosfx data-cvd="cvd-tritan" aria-pressed="false" data-en="Tritanopia (blue-yellow)">藍黃色弱</button>
+        <button class="pill" type="button" data-nosfx data-cvd="cvd-gray" aria-pressed="false" data-en="Grayscale">灰階</button>
+      </div>
+      <div class="cvd-stage" id="cvdStage"></div>
+    </div>
+    <div class="sub-head reveal"><span class="chip">EYE TEST</span><h3 data-en="👁️ Eye test: which works for everyone?">👁️ 眼力挑戰：哪張對每個人都友善？</h3></div>
+    <div class="card ab reveal" data-ab="a11y" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 字體層級 ============ -->
+<section id="type" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--green)">07 · TYPE PLAYGROUND</span>
+      <h2><span class="emo">🔤</span> <span data-en="Typography playground">字體層級遊樂場</span></h2>
+      <p data-en="Move the three sliders and feel how heading size, line height and white space decide whether students keep reading. The readability meter updates live.">拉拉看三個滑桿，感受「標題大小、行距、留白」如何決定學生願不願意讀下去。易讀度量表會即時告訴你現在的狀態。</p>
+    </div>
+
+    <div class="type-grid grid-auto">
+      <div class="card controls reveal">
+        <div class="ctl">
+          <label for="ctlSize"><span data-en="Heading size">標題大小</span> <output id="outSize">34px</output></label>
+          <input id="ctlSize" type="range" min="18" max="52" value="34">
+          <div class="hint" data-en="Headings should be at least 1.8&times; the body size.">標題至少要是內文的 1.8 倍，層級才成立。</div>
+        </div>
+        <div class="ctl">
+          <label for="ctlLeading"><span data-en="Line height">內文行距</span> <output id="outLeading">1.7</output></label>
+          <input id="ctlLeading" type="range" min="10" max="24" value="17">
+          <div class="hint" data-en="Too tight is a traffic jam, too loose falls apart; 1.5&ndash;1.8 is the sweet spot.">行距太擠像塞車，太鬆像斷線，1.5–1.8 是甜蜜點。</div>
+        </div>
+        <div class="ctl">
+          <label for="ctlPad"><span data-en="White space">版面留白</span> <output id="outPad">36px</output></label>
+          <input id="ctlPad" type="range" min="8" max="64" value="36">
+          <div class="hint" data-en="White space isn&rsquo;t waste &mdash; it gives key points room to breathe.">留白不是浪費，是讓重點呼吸的空間。</div>
+        </div>
+      </div>
+
+      <div class="type-sample reveal">
+        <div class="type-inner" id="typeInner">
+          <span class="t-tag" data-en="SOCIAL STUDIES · TAIWAN&rsquo;S LANDFORMS">社會科 · 臺灣地形</span>
+          <h3 id="typeTitle" data-en="Why is the Central Range Taiwan&rsquo;s backbone?">中央山脈，為什麼是臺灣的脊梁？</h3>
+          <p id="typeBody" data-en="Running the length of the island, the Central Mountain Range blocks moisture from the northeast monsoon and decides where rivers flow, where towns grow, even the view from your window. Understand this range and you understand half of Taiwan&rsquo;s story.">從北到南縱貫全島的中央山脈，不只擋住了東北季風的水氣，也決定了河流的方向、聚落的位置，甚至你家窗外看出去的風景。讀懂這條山脈，就讀懂了臺灣一半的故事。</p>
+        </div>
+        <div class="read-meter">
+          <b data-en="Readability">易讀度</b>
+          <div class="bar"><i id="readBar" style="width:80%"></i></div>
+          <span id="readLabel">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head reveal"><span class="chip">LAB 2</span><h3 data-en="👁️ Reading paths: Z and F">👁️ 閱讀動線：Z 型與 F 型</h3></div>
+    <div class="path-grid grid-auto">
+      <div class="card path-card reveal">
+        <div class="tabs" id="pathTabs" role="group">
+          <button class="pill" type="button" data-path="z" aria-pressed="true" data-en="Z pattern (posters, slides)">Z 型（海報、投影片）</button>
+          <button class="pill" type="button" data-path="f" aria-pressed="false" data-en="F pattern (handouts, web)">F 型（講義、網頁）</button>
+        </div>
+        <div class="path-stage" id="pathStage"></div>
+      </div>
+      <div class="reveal">
+        <p id="pathDesc" class="note" style="font-size:1.02rem"></p>
+        <ul class="font-rules">
+          <li><span class="n" style="background:var(--coral)">1</span><span data-en="&lt;b&gt;Two typefaces max&lt;/b&gt; per handout: a bold sans-serif for headings, a clean one for body text.">一份教材<b>最多兩種字體</b>：標題用粗黑體，內文用清楚的黑體或圓體。</span></li>
+          <li><span class="n" style="background:var(--blue)">2</span><span data-en="&lt;b&gt;Size ladder&lt;/b&gt;: title &gt; heading &gt; body &gt; notes &mdash; each step clearly bigger.">建立<b>字級階梯</b>：大標＞小標＞內文＞註解，每一階明顯不同。</span></li>
+          <li><span class="n" style="background:var(--teal)">3</span><span data-en="&lt;b&gt;Projected slides&lt;/b&gt;: body text at least 24 pt, headings 36 pt or more.">投影片內文<b>至少 24 pt</b>，標題 36 pt 以上，後排才看得到。</span></li>
+          <li><span class="n" style="background:var(--purple)">4</span><span data-en="&lt;b&gt;Avoid&lt;/b&gt; all-caps paragraphs, stretched text and text over busy photos.">避免<b>變形拉長字</b>、整段斜體，以及把字壓在花俏的照片上。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 圖示與圖像 ============ -->
+<section id="imagery" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--purple)">00 · ICONS &amp; IMAGES</span>
+      <h2><span class="emo">🖼️</span> <span data-en="Icons &amp; images: worth a thousand words">圖示與圖像：一圖勝千言</span></h2>
+      <p data-en="Images help students get it instantly, but used badly they distract. Keep the style consistent, the content relevant and the text readable.">圖像能讓學生秒懂，但用錯了反而干擾。重點是：風格一致、與內容相關、文字要讀得到。</p>
+    </div>
+    <div class="concepts grid-auto">
+      <article class="card concept reveal"><div class="cn" style="background:var(--purple)">🎯</div><h3 data-en="One icon style">圖示風格一致</h3><p data-en="Use icons with the same line weight, fill style and size throughout one material.">同一份教材的圖示：同樣的線條粗細、同樣的填色方式、同樣的大小。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--blue)">🔗</div><h3 data-en="Relevant images only">圖要和內容有關</h3><p data-en="Cute decorative clip-art steals attention; only include images that aid understanding.">裝飾用的可愛插圖會搶走注意力；只放能幫助理解的圖。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--coral)">🕶️</div><h3 data-en="Panel behind text on photos">文字壓圖要加底</h3><p data-en="Before putting text on a photo, add a translucent dark overlay or a solid panel, then use white text.">照片上放文字，先加一層半透明深色遮罩或色塊，再放白字。</p></article>
+    </div>
+    <div class="card lab-card reveal">
+      <h3 data-en="🎚️ Overlay lab: how dark should the panel be?">🎚️ 遮罩實驗：底色要多深？</h3>
+      <p class="sub" data-en="Drag the slider to adjust the overlay behind the title.">拖動滑桿，調整標題後面的遮罩深淺。</p>
+      <div class="lab-flex grid-auto">
+        <div class="overlay-stage" id="ovStage"></div>
+        <div class="controls" style="padding:0">
+          <div class="ctl"><label for="ovRange"><span data-en="Overlay opacity">遮罩不透明度</span> <output id="ovOut">0%</output></label><input id="ovRange" type="range" min="0" max="85" value="0"></div>
+          <span class="status-chip" id="ovStatus">—</span>
+          <p class="note" data-en="Tip: around 45&ndash;60% usually keeps the photo visible while the text stays sharp.">提示：約 45–60% 通常能保留照片氛圍，又讓文字清楚。</p>
+        </div>
+      </div>
+    </div>
+    <div class="sub-head reveal"><span class="chip">EYE TEST</span><h3 data-en="👁️ Eye test: which uses images well?">👁️ 眼力挑戰：哪張圖像用得好？</h3></div>
+    <div class="card ab reveal" data-ab="imagery" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 圖表 ============ -->
+<section id="chart" class="alt" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--coral)">08 · CHOOSE YOUR CHART</span>
+      <h2><span class="emo">📊</span> <span data-en="Same data, the right chart tells it best">同一組數據，選對圖才說得清</span></h2>
+      <p data-en="&ldquo;Class reading minutes this week&rdquo; &mdash; switch between three chart types and see which one shows &ldquo;Friday is highest, and it keeps growing&rdquo; at a glance.">「全班一週閱讀分鐘數」——切換三種圖表，看看哪一種能讓學生一眼看出「週五讀最多、而且越來越多」。</p>
+    </div>
+
+    <div class="chart-tabs reveal" role="group" aria-label="圖表類型切換" data-en-aria="Chart type">
+      <button class="pill" type="button" data-chart="bar" aria-pressed="true" data-en="📊 Bar chart">📊 長條圖</button>
+      <button class="pill" type="button" data-chart="line" aria-pressed="false" data-en="📈 Line chart">📈 折線圖</button>
+      <button class="pill" type="button" data-chart="pie" aria-pressed="false" data-en="🥧 Pie chart">🥧 圓餅圖</button>
+    </div>
+
+    <div class="card chart-card reveal">
+      <div class="chart-flex grid-auto">
+        <div>
+          <div class="chart-box" id="chartBox" role="img" aria-label="全班一週閱讀分鐘數：週一 20、週二 35、週三 28、週四 45、週五 60" data-en-aria="Class reading minutes: Mon 20, Tue 35, Wed 28, Thu 45, Fri 60"></div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+        <div class="chart-verdict">
+          <span class="verdict-badge" id="verdictBadge"></span>
+          <h3 id="verdictTitle"></h3>
+          <p id="verdictText"></p>
+          <p style="font-size:.95rem" data-en="Cheat sheet: &lt;strong&gt;compare → bar, trend → line, share → pie&lt;/strong&gt; (and keep pies to 5 slices or fewer).">小抄：<strong>比大小→長條、看趨勢→折線、看佔比→圓餅</strong>（而且圓餅別超過 5 塊）。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head reveal"><span class="chip">WIZARD</span><h3 data-en="🧙 Chart wizard: what do you want to show?">🧙 圖表精靈：你想讓學生看到什麼？</h3></div>
+    <div class="card wizard reveal">
+      <div class="wizard-q" id="wizardQ" role="group"></div>
+      <div class="wizard-a" id="wizardA" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 誠實圖表與表格 ============ -->
+<section id="data" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--blue)">00 · HONEST DATA</span>
+      <h2><span class="emo">📐</span> <span data-en="Honest charts &amp; readable tables">誠實的圖表與好讀的表格</span></h2>
+      <p data-en="Charts must not only look good &mdash; they must tell the truth. A truncated axis can blow a 4-point gap up several times over.">圖表不只要「好看」，還要「說實話」。一個被截斷的座標軸，就能把 4 分的差距放大成好幾倍。</p>
+    </div>
+    <div class="concepts grid-auto">
+      <article class="card concept reveal"><div class="cn" style="background:var(--blue)">0️⃣</div><h3 data-en="Bars start at zero">長條圖從 0 開始</h3><p data-en="A bar&rsquo;s length is its value; if the axis doesn&rsquo;t start at 0, differences get exaggerated.">長條的「長度」就是數值，Y 軸不從 0 開始，差距就會被誇大。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--teal)">🧹</div><h3 data-en="Remove chart junk">刪掉圖表雜訊</h3><p data-en="Drop 3D effects, shadows, heavy gridlines and rainbow colors; use one color to highlight.">立體效果、陰影、粗格線、彩虹配色都拿掉；需要強調的只用一個顏色。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--orange)">🔢</div><h3 data-en="Tables: numbers right-aligned">表格：數字靠右</h3><p data-en="Right-align numbers, keep decimals consistent, lighten gridlines and add zebra rows.">數字靠右、小數位數一致、格線淡化、隔列加底色，比較數字最輕鬆。</p></article>
+    </div>
+    <div class="card lab-card reveal">
+      <h3 data-en="📏 Axis lab: where does the Y axis start?">📏 座標軸實驗：Y 軸從哪裡開始？</h3>
+      <p class="sub" data-en="Class A averages 82, class B 78. Raise the starting point and watch the gap &ldquo;grow&rdquo;.">甲班平均 82 分、乙班 78 分。把 Y 軸起點調高，看看差距怎麼「變大」。</p>
+      <div class="lab-flex grid-auto">
+        <div class="baseline-stage" id="blStage"></div>
+        <div class="controls" style="padding:0">
+          <div class="ctl"><label for="blRange"><span data-en="Y-axis starts at">Y 軸起點</span> <output id="blOut">0</output></label><input id="blRange" type="range" min="0" max="76" value="0"></div>
+          <span class="status-chip" id="blStatus">—</span>
+          <p class="note" id="blNote"></p>
+        </div>
+      </div>
+    </div>
+    <div class="sub-head reveal"><span class="chip">EYE TEST</span><h3 data-en="👁️ Eye test: which chart is more honest and readable?">👁️ 眼力挑戰：哪張圖表比較誠實好讀？</h3></div>
+    <div class="card ab reveal" data-ab="data" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 投影片設計 ============ -->
+<section id="slides" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--teal)">00 · SLIDE DESIGN</span>
+      <h2><span class="emo">📽️</span> <span data-en="Slide design: one idea per slide">投影片設計：一頁一重點</span></h2>
+      <p data-en="Slides are for the class to look at, not for the teacher to read aloud. Fewer words and a bigger message let students focus on you.">投影片是給全班「看」的，不是給老師「念」的。字越少、重點越大，學生越能專心聽你講。</p>
+    </div>
+    <div class="concepts grid-auto">
+      <article class="card concept reveal"><div class="cn" style="background:var(--teal)">1️⃣</div><h3 data-en="One message per slide">一頁一個訊息</h3><p data-en="Two ideas? Make two slides. Changing slides is free; attention is expensive.">如果一頁要講兩件事，就拆成兩頁。翻頁不花錢，學生的注意力很貴。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--coral)">💬</div><h3 data-en="Headlines state the takeaway">標題寫結論</h3><p data-en="Change &ldquo;Chapter 3: Rainfall&rdquo; to &ldquo;Most of Taiwan&rsquo;s rain falls in summer&rdquo; &mdash; the title carries the point.">把「第三章 降雨」改成「臺灣的雨大多下在夏天」，學生看標題就知道重點。</p></article>
+      <article class="card concept reveal"><div class="cn" style="background:var(--yellow)">🖼️</div><h3 data-en="Pictures over bullets">能用圖就不用條列</h3><p data-en="Keep bullets to 3&ndash;5; whatever an icon, photo or chart can say, don&rsquo;t write as a list.">條列最多 3–5 點；能用圖示、照片或圖表表達的，就別寫成一長串文字。</p></article>
+    </div>
+    <div class="card lab-card reveal">
+      <h3 data-en="✏️ Headline rewriter: topic → takeaway">✏️ 標題改寫器：主題式 → 結論式</h3>
+      <p class="sub" data-en="Tap each card to see how a topic label becomes a takeaway headline.">點一下卡片，看「主題式標題」如何改寫成「結論式標題」。</p>
+      <div class="rewrite-grid" id="rewriteGrid"></div>
+    </div>
+    <div class="sub-head reveal"><span class="chip">EYE TEST</span><h3 data-en="👁️ Eye test: which slide works better?">👁️ 眼力挑戰：哪張投影片比較有效？</h3></div>
+    <div class="card ab reveal" data-ab="slides" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 設計流程 ============ -->
+<section id="process" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--teal)">09 · DESIGN PROCESS</span>
+      <h2><span class="emo">🛤️</span> <span data-en="Five steps to a visual lesson">五步驟做出一張視覺化教材</span></h2>
+      <p data-en="Follow the example &ldquo;The Water Cycle&rdquo; infographic from purpose to final check. Tap a step or use the buttons.">跟著「水循環」資訊圖表範例，從目的到檢查走一遍。點選步驟或用下方按鈕前進。</p>
+    </div>
+    <div class="stepper reveal" id="stepper"><div class="track"><i id="stepTrack"></i></div></div>
+    <div class="process-grid grid-auto">
+      <div class="card step-card reveal" id="stepCard" aria-live="polite"></div>
+      <figure class="card sample-card reveal" style="margin:0">
+        <img src="assets/img/infographic-sample.svg" width="360" height="480" alt="水循環資訊圖表範例：蒸發、凝結、降水、匯流四步驟" data-en-alt="Sample infographic of the water cycle: evaporation, condensation, precipitation, collection">
+        <figcaption data-en="Finished example: the water cycle in four numbered steps">完成範例：用編號與箭頭呈現水循環四階段</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 小測驗 ============ -->
+<section id="quiz" class="warm" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="sec-tag" style="background:var(--pink)">10 · QUIZ</span>
+      <h2><span class="emo">🏆</span> <span data-en="Quick quiz: how much do you remember?">隨堂小測驗：你記住多少？</span></h2>
+      <p data-en="Twelve questions with instant feedback and explanations. Turn on sound for the full effect!">十二題選擇題，答完立即回饋與解析。打開音效更有臨場感！</p>
+    </div>
+    <div class="card quiz reveal" id="quizBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 檢查清單 ============ -->
+<section id="checklist" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--orange)">11 · CHECKLIST</span>
+      <h2><span class="emo">✅</span> <span data-en="Pre-publish checklist">發布前檢查清單</span></h2>
+      <p data-en="Before you print a worksheet or project a slide, tick through this list. Your progress is saved on this device.">印學習單、放投影片之前，逐項打勾檢查。進度會自動儲存在這台裝置上。</p>
+    </div>
+    <div class="check-grid grid-auto">
+      <div class="card check-side reveal">
+        <svg class="ring-big" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="14"/>
+          <circle id="checkRing" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="14" stroke-linecap="round"
+            stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+          <defs><linearGradient id="ringGrad"><stop offset="0" stop-color="#00a896"/><stop offset="1" stop-color="#3a86ff"/></linearGradient></defs>
+        </svg>
+        <div class="pct" id="checkPct">0%</div>
+        <p class="note" id="checkMsg"></p>
+        <button class="btn btn-sm btn-ghost" id="checkReset" type="button" data-en="↺ Reset">↺ 重新檢查</button>
+      </div>
+      <div class="check-list" id="checkList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 實作流程 ============ -->
+<section id="agenda" class="alt" data-unit>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag" style="background:var(--teal)">12 · HANDS-ON FLOW</span>
+      <h2><span class="emo">🛠️</span> <span data-en="Hands-on flow: three hours of play and redesign">實作流程：三小時，邊玩邊改</span></h2>
+      <p data-en="No long lectures. Every block is &ldquo;watch a demo → try it right away&rdquo;, and you finish with your own redesigned slide.">沒有長篇大論的理論課。每個段落都是「看示範 → 馬上動手」，最後帶著自己改造好的投影片回家。</p>
+    </div>
+
+    <div class="timeline-total reveal" id="timeline" role="img" aria-label="時間分配：暖身 20、核心觀念 35、工具實作 35、數據表達 30、實作改造 45、分享收尾 15 分鐘" data-en-aria="Time split: warm-up 20, concepts 35, tools 35, data 30, redesign 45, sharing 15 minutes"></div>
+
+    <div class="agenda grid-auto">
+      <article class="card step reveal">
+        <span class="mins" style="background:var(--coral)" data-en="20 min">20 分</span>
+        <div class="time" data-en="Warm-up">暖身</div>
+        <h3 data-en="🕵️ Poster detective">🕵️ 海報偵探</h3>
+        <p data-en="Dissect notices and posters around campus: which one do you get in three seconds, and which leaves you confused?">拆解校園裡的公告與海報：哪一張你三秒就懂？哪一張看完還是不知道要幹嘛？</p>
+      </article>
+      <article class="card step reveal">
+        <span class="mins" style="background:var(--blue)" data-en="35 min">35 分</span>
+        <div class="time" data-en="Core ideas">核心觀念</div>
+        <h3 data-en="🧩 Four principles live">🧩 四大原則實演</h3>
+        <p data-en="Contrast, repetition, alignment, proximity &mdash; learn by tapping the demos on this page, then apply them to your own material.">對比、重複、對齊、親密性——用這一頁的互動示範，邊點邊學，馬上套用到自己的教材。</p>
+      </article>
+      <article class="card step reveal">
+        <span class="mins" style="background:var(--purple)" data-en="35 min">35 分</span>
+        <div class="time" data-en="Tools">工具實作</div>
+        <h3 data-en="🎨 Color &amp; type workshop">🎨 色彩與字體工坊</h3>
+        <p data-en="Build a subject palette and a heading template you can reuse for every future handout.">調出專屬科目配色、設定標題層級模板，之後每份教材都能一鍵套用、風格一致。</p>
+      </article>
+      <article class="card step reveal">
+        <span class="mins" style="background:var(--yellow);color:#5c4300" data-en="30 min">30 分</span>
+        <div class="time" data-en="Data">數據表達</div>
+        <h3 data-en="📊 Is it the right chart?">📊 圖表選對了嗎</h3>
+        <p data-en="Grades, surveys, reading logs &mdash; tell the right story with the right chart instead of the software default.">成績、問卷、閱讀紀錄——學會用對的圖說對的故事，不再被預設圖表牽著走。</p>
+      </article>
+      <article class="card step reveal">
+        <span class="mins" style="background:var(--teal)" data-en="45 min">45 分</span>
+        <div class="time" data-en="Redesign">實作改造</div>
+        <h3 data-en="🛠️ Redesign your slide">🛠️ 改造你的投影片</h3>
+        <p data-en="Bring your most troublesome old material and redesign it on the spot with today&rsquo;s principles, with coaching along the way.">帶一份自己最頭痛的舊教材來，現場用今天的原則大改造，講師巡迴陪跑給建議。</p>
+      </article>
+      <article class="card step reveal">
+        <span class="mins" style="background:var(--coral)" data-en="15 min">15 分</span>
+        <div class="time" data-en="Share">分享收尾</div>
+        <h3 data-en="🌟 Before &amp; after showcase">🌟 改造前後大公開</h3>
+        <p data-en="Volunteers share their before/after; everyone gives applause and one specific piece of feedback.">自願分享改造前後對照，全場一起給掌聲與一句具體回饋，帶著成就感下課。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 收穫 / 對象 ============ -->
+<section id="takeaways">
+  <div class="wrap">
+    <div class="two-col grid-auto">
+      <div class="card panel reveal">
+        <h3 data-en="🎒 What you take home">🎒 帶回家的是</h3>
+        <ul class="take-list">
+          <li><span class="ic" style="background:var(--coral)">1</span>
+            <div><b data-en="One redesigned slide">一張改造完成的投影片</b><span data-en="Made from your own material &mdash; ready for next week&rsquo;s class.">用自己的教材實作，下週上課就能直接用。</span></div></li>
+          <li><span class="ic" style="background:var(--blue)">2</span>
+            <div><b data-en="A subject color palette">一套專屬科目配色</b><span data-en="With hex codes that work in PowerPoint, Canva and Google Slides.">含色碼小卡，PowerPoint、Canva、Google 簡報通用。</span></div></li>
+          <li><span class="ic" style="background:var(--teal)">3</span>
+            <div><b data-en="A chart cheat sheet">圖表選擇小抄</b><span data-en="Compare, trend, share &mdash; pick the right chart in three seconds.">比大小、看趨勢、看佔比——三秒選對圖。</span></div></li>
+          <li><span class="ic" style="background:var(--purple)">4</span>
+            <div><b data-en="A pre-publish checklist">發布前檢查清單</b><span data-en="Tick through the four principles for notices, worksheets and posters.">四大原則逐項打勾，公告、學習單、班級海報都適用。</span></div></li>
+        </ul>
+      </div>
+
+      <div class="card panel reveal">
+        <h3 data-en="🙋 Who is it for?">🙋 適合誰來玩</h3>
+        <div class="aud-chips">
+          <span data-en="Subject teachers">各科任課教師</span><span data-en="Homeroom teachers">導師</span><span data-en="School admin staff">行政組長</span>
+          <span data-en="Learning-support teachers">學習扶助教師</span><span data-en="Teacher communities">社群共備夥伴</span>
+        </div>
+        <p data-en="No art background or design software needed. If you&rsquo;ve ever stared at your slides thinking &ldquo;something looks off&rdquo;, this site is for you.">不需要美術背景、不需要會任何設計軟體。只要你曾經盯著自己的投影片想「怎麼看起來就是怪怪的」，這個網站就是為你準備的。</p>
+        <p data-en="The hands-on session can be adapted into a &lt;strong&gt;2-hour express&lt;/strong&gt; or &lt;strong&gt;half-day deep dive&lt;/strong&gt;, and combined with AI image generation and Canva.">實作課程可依需求調整為 <strong>2 小時精華版</strong> 或 <strong>半日深度版</strong>，也能結合 AI 生圖、Canva 實作一起進行。</p>
+        <div class="speaker">
+          <div class="avatar" aria-hidden="true"><i>V</i></div>
+          <div>
+            <b data-en="Instructor: vincent">講師 vincent</b>
+            <span><span data-en="Runs the vocus salon &ldquo;學不完．教不停．用不盡&rdquo;, sharing computer teaching and AI applications.">經營方格子沙龍「學不完．教不停．用不盡」，分享電腦教學與 AI 應用，</span>
+              <a href="https://vocus.cc/salon/isvincent" target="_blank" rel="noopener" data-en="Visit the salon ↗">逛逛沙龍 ↗</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p data-en="&lt;strong&gt;Make knowledge clear at a glance.&lt;/strong&gt; Visual Design &mdash; every interaction on this page is a slice of the classroom."><strong>讓知識，一眼就懂。</strong>視覺化設計——這一頁的每個互動，都是教學現場的縮影。</p>
+    <p><span data-en="Instructor vincent ·">講師 vincent ·</span> <a href="https://vocus.cc/salon/isvincent" target="_blank" rel="noopener" data-en="vocus salon ↗">方格子沙龍「學不完．教不停．用不盡」↗</a></p>
+  </div>
+</footer>
+
+</div><!-- /#app -->
+
+<!-- ============ 單元目錄 ============ -->
+<div class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="menu-sheet">
+    <div class="menu-head">
+      <h2 id="menuTitle" data-en="📚 Units">📚 單元目錄</h2>
+      <button class="close-x" type="button" data-close="menu" aria-label="關閉" data-en-aria="Close">✕</button>
+    </div>
+    <nav class="menu-grid" id="menuGrid" aria-label="單元" data-en-aria="Units"></nav>
+  </div>
+</div>
+
+<!-- ============ ⚙️ 顯示與操作設定 ============ -->
+<div class="settings" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="settings-sheet">
+    <div class="settings-head">
+      <h2 id="setTitle" data-en="⚙️ Display &amp; controls">⚙️ 顯示與操作設定</h2>
+      <button class="close-x" type="button" data-close="settings" aria-label="關閉設定" data-en-aria="Close settings">✕</button>
+    </div>
+    <p class="settings-sub" data-en="Settings are saved automatically on this device.">設定會自動儲存在這台裝置上。</p>
+
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--coral)">1</span><span data-en="Full screen">全螢幕</span></div>
+      <div class="seg" role="radiogroup" data-set="fullscreen" style="--accent:var(--coral)">
+        <button type="button" role="radio" data-val="on" data-en="On">開啟</button>
+        <button type="button" role="radio" data-val="off" data-en="Off">關閉</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--orange)">2</span><span data-en="Sound effects">音效</span></div>
+      <div class="seg" role="radiogroup" data-set="sound" style="--accent:var(--orange)">
+        <button type="button" role="radio" data-val="on" data-en="On">開啟</button>
+        <button type="button" role="radio" data-val="off" data-en="Off">關閉</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--yellow);color:#3d2c00">3</span><span data-en="Device">裝置</span><small id="detDevice"></small></div>
+      <div class="seg" role="radiogroup" data-set="device" style="--accent:var(--yellow)">
+        <button type="button" role="radio" data-val="auto" data-en="Auto">自動</button>
+        <button type="button" role="radio" data-val="mobile" data-en="Phone">手機</button>
+        <button type="button" role="radio" data-val="tablet" data-en="Tablet">平板</button>
+        <button type="button" role="radio" data-val="desktop" data-en="Desktop">電腦</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--teal)">4</span><span data-en="Layout">版面</span><small id="detOrient"></small></div>
+      <div class="seg" role="radiogroup" data-set="orient" style="--accent:var(--teal)">
+        <button type="button" role="radio" data-val="auto" data-en="Auto">自動</button>
+        <button type="button" role="radio" data-val="portrait" data-en="Portrait">直式</button>
+        <button type="button" role="radio" data-val="landscape" data-en="Landscape">橫式</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--blue)">5</span><span data-en="Language">語言</span></div>
+      <div class="seg" role="radiogroup" data-set="lang" style="--accent:var(--blue)">
+        <button type="button" role="radio" data-val="zh">繁體中文</button>
+        <button type="button" role="radio" data-val="en">English</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--purple)">6</span><span data-en="Text size">字體</span></div>
+      <div class="seg" role="radiogroup" data-set="font" style="--accent:var(--purple)">
+        <button type="button" role="radio" data-val="small" data-en="A− Smaller">A− 縮小</button>
+        <button type="button" role="radio" data-val="standard" data-en="A Standard">A 標準</button>
+        <button type="button" role="radio" data-val="large" data-en="A+ Larger">A+ 放大</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-label"><span class="badge-num" style="background:var(--pink)">7</span><span data-en="Color scheme">色系</span></div>
+      <div class="seg" role="radiogroup" data-set="theme" style="--accent:var(--pink)">
+        <button type="button" role="radio" data-val="system" data-en="🖥️ System">🖥️ 跟隨系統</button>
+        <button type="button" role="radio" data-val="light" data-en="☀️ Light">☀️ 亮色</button>
+        <button type="button" role="radio" data-val="dark" data-en="🌙 Dark">🌙 暗色</button>
+      </div>
+    </div>
+    <div class="settings-foot">
+      <button class="btn btn-sm btn-ghost" id="resetSettings" type="button" data-en="↺ Restore defaults">↺ 恢復預設值</button>
+      <button class="btn btn-sm btn-primary" type="button" data-close="settings" data-en="Done">完成</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到頂端" data-en-aria="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/app.js"></script>
+<script src="js/challenges.js"></script>
+</body>
+</html>

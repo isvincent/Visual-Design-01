@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <!-- 教學投影片插圖：標題、長條圖、圓餅圖與重點卡 -->
+  <rect x="8" y="8" width="464" height="316" rx="26" fill="#ffffff" stroke="#16163a" stroke-width="6"/>
+  <rect x="8" y="8" width="464" height="54" rx="26" fill="#16163a"/>
+  <rect x="8" y="40" width="464" height="22" fill="#16163a"/>
+  <circle cx="40" cy="35" r="9" fill="#ff5a5f"/><circle cx="66" cy="35" r="9" fill="#ffc53d"/><circle cx="92" cy="35" r="9" fill="#00a896"/>
+  <rect x="130" y="27" width="190" height="16" rx="8" fill="#ffffff" opacity=".35"/>
+  <!-- 標題 -->
+  <rect x="40" y="88" width="210" height="26" rx="8" fill="#16163a"/>
+  <rect x="40" y="124" width="150" height="12" rx="6" fill="#55557a" opacity=".5"/>
+  <!-- 長條圖 -->
+  <g>
+    <rect x="44" y="232" width="34" height="58" rx="6" fill="#3a86ff"/>
+    <rect x="90" y="204" width="34" height="86" rx="6" fill="#00a896"/>
+    <rect x="136" y="218" width="34" height="72" rx="6" fill="#ffc53d"/>
+    <rect x="182" y="168" width="34" height="122" rx="6" fill="#ff5a5f"/>
+    <line x1="36" y1="292" x2="230" y2="292" stroke="#16163a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 圓餅圖 -->
+  <circle cx="345" cy="160" r="58" fill="#ffc53d"/>
+  <path d="M345 160 L345 102 A58 58 0 0 1 400 178 Z" fill="#7b5cff"/>
+  <path d="M345 160 L400 178 A58 58 0 0 1 318 211 Z" fill="#ff4fa3"/>
+  <circle cx="345" cy="160" r="22" fill="#ffffff"/>
+  <!-- 重點卡 -->
+  <rect x="276" y="242" width="164" height="54" rx="14" fill="#ff5a5f"/>
+  <rect x="294" y="258" width="92" height="10" rx="5" fill="#ffffff"/>
+  <rect x="294" y="276" width="60" height="8" rx="4" fill="#ffffff" opacity=".7"/>
+  <!-- 指示棒與星星 -->
+  <path d="M430 340 L470 300" stroke="#16163a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M446 72 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#ffc53d"/>
+</svg>

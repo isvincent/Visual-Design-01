@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <!-- 範例資訊圖表：水循環四階段 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff0ff"/><stop offset="1" stop-color="#f6fbff"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d3557"/></marker>
+  </defs>
+  <rect width="360" height="480" rx="22" fill="url(#sky)"/>
+  <rect width="360" height="84" rx="22" fill="#1d3557"/>
+  <rect y="60" width="360" height="24" fill="#1d3557"/>
+  <text x="28" y="44" font-size="26" font-weight="900" fill="#ffffff">水循環</text>
+  <text x="28" y="70" font-size="14" fill="#a8dadc">四個階段，循環不停</text>
+  <rect x="250" y="28" width="82" height="28" rx="14" fill="#ffc53d"/>
+  <text x="291" y="47" font-size="13" font-weight="900" fill="#1d3557" text-anchor="middle">自然科</text>
+  <!-- 太陽 -->
+  <circle cx="300" cy="140" r="30" fill="#ffc53d"/>
+  <g stroke="#ffc53d" stroke-width="5" stroke-linecap="round"><path d="M300 96 V86 M300 194 V184 M256 140 H246 M354 140 H344 M268 108 L261 101 M332 108 L339 101"/></g>
+  <!-- 雲 -->
+  <g fill="#ffffff" stroke="#457b9d" stroke-width="3">
+    <path d="M70 160 C50 160 50 130 74 130 C78 110 112 108 118 128 C140 124 146 160 124 160 Z"/>
+  </g>
+  <!-- 雨 -->
+  <g stroke="#3a86ff" stroke-width="4" stroke-linecap="round"><path d="M76 176 l-6 14 M98 176 l-6 14 M120 176 l-6 14"/></g>
+  <!-- 山與海 -->
+  <path d="M0 360 L70 270 L120 320 L170 250 L250 360 Z" fill="#95d5b2"/>
+  <path d="M0 360 H360 V458 Q360 480 338 480 H22 Q0 480 0 458 Z" fill="#3a86ff"/>
+  <path d="M20 390 q15 -10 30 0 t30 0 t30 0 M200 410 q15 -10 30 0 t30 0 t30 0" stroke="#ffffff" stroke-width="3" fill="none" opacity=".7"/>
+  <!-- 循環箭頭 -->
+  <path d="M250 340 C290 300 290 220 260 196" stroke="#1d3557" stroke-width="4" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <path d="M230 150 C200 130 170 128 150 134" stroke="#1d3557" stroke-width="4" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <path d="M92 196 C92 230 110 260 140 280" stroke="#1d3557" stroke-width="4" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <path d="M190 330 C200 350 214 360 230 366" stroke="#1d3557" stroke-width="4" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <!-- 編號標籤 -->
+  <g font-weight="900" font-size="14">
+    <circle cx="290" cy="268" r="16" fill="#ff5a5f"/><text x="290" y="273" fill="#fff" text-anchor="middle">1</text>
+    <rect x="236" y="290" width="70" height="26" rx="13" fill="#ffffff"/><text x="271" y="308" fill="#1d3557" text-anchor="middle">蒸發</text>
+    <circle cx="190" cy="118" r="16" fill="#ff5a5f"/><text x="190" y="123" fill="#fff" text-anchor="middle">2</text>
+    <rect x="160" y="168" width="70" height="26" rx="13" fill="#ffffff"/><text x="195" y="186" fill="#1d3557" text-anchor="middle">凝結</text>
+    <circle cx="40" cy="214" r="16" fill="#ff5a5f"/><text x="40" y="219" fill="#fff" text-anchor="middle">3</text>
+    <rect x="20" y="236" width="70" height="26" rx="13" fill="#ffffff"/><text x="55" y="254" fill="#1d3557" text-anchor="middle">降水</text>
+    <circle cx="160" cy="400" r="16" fill="#ff5a5f"/><text x="160" y="405" fill="#fff" text-anchor="middle">4</text>
+    <rect x="182" y="388" width="70" height="26" rx="13" fill="#ffffff"/><text x="217" y="406" fill="#1d3557" text-anchor="middle">匯流</text>
+  </g>
+</svg>
